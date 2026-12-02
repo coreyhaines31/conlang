@@ -14,7 +14,7 @@ Development server runs at **http://localhost:3001**
 - Next.js 16 (App Router)
 - TypeScript
 - Tailwind CSS v4
-- Neon Postgres + Drizzle ORM (`@neondatabase/serverless`, `drizzle-orm`)
+- Postgres + Drizzle ORM (`pg`, `drizzle-orm/node-postgres`)
 - Better Auth (magic-link via PostShiba, Resend fallback)
 - Vercel AI Gateway via AI SDK (optional, for AI glyph generation)
 - Sentry (error tracking, tunnelled at `/monitoring`)
