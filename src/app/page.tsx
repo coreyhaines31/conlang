@@ -7,9 +7,9 @@ import { db } from '@/lib/db'
 import { languages } from '@/lib/db/schema'
 import { eq, desc } from 'drizzle-orm'
 
-const title = 'Conlang - Construct Your Language'
+const title = 'Conlang: Free Conlang Maker for Constructed Languages'
 const description =
-  'Build constructed languages with instant feedback. Define sounds, create words, and bring your language to life.'
+  'A free conlang maker and language generator. Define sounds, generate words and names, design a script, and share your constructed language.'
 const image = {
   url: '/og-image.png',
   width: 1200,
@@ -19,6 +19,9 @@ const image = {
 
 // Homepage only: the animated og:video (iMessage, Discord) with its resting frame as the still for everyone else.
 export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/' },
   openGraph: {
     title,
     description,
