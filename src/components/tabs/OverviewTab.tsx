@@ -24,7 +24,7 @@ import {
   Settings2,
 } from 'lucide-react'
 import { PHONOLOGY_PRESETS } from '@/lib/presets'
-import { LanguageSample } from '@/components/BrandMotifs'
+import { LanguageSample, Phonemic } from '@/components/BrandMotifs'
 
 interface GeneratedWord {
   phonemic: string
@@ -269,7 +269,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                       <div className="flex-1 grid grid-cols-2 gap-4">
                         <div>
                           <span className="text-xs text-muted-foreground block">Phonemic</span>
-                          <span className="font-mono">/{word.phonemic}/</span>
+                          <Phonemic>{word.phonemic}</Phonemic>
                         </div>
                         <div>
                           <span className="text-xs text-muted-foreground block">Written</span>
