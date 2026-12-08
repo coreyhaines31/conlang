@@ -33,11 +33,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { EditorNavigation } from './EditorNavigation'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
-import { Globe, Lock, Copy, Trash2, Menu, X, User as UserIcon, LogOut } from 'lucide-react'
+import { Globe, Lock, Copy, Trash2, Menu, X, User as UserIcon, LogOut, Plus } from 'lucide-react'
 import { generateWords, LanguageDefinition } from '@/lib/generator'
 import { OverviewTab } from './tabs/OverviewTab'
 import { PhonologyTab } from './tabs/PhonologyTab'
@@ -57,7 +56,7 @@ import { TextGeneratorTab } from './tabs/TextGeneratorTab'
 import { Preset } from '@/lib/db/schema'
 import { LanguageSelector } from './LanguageSelector'
 import { SupportWidget } from './SupportWidget'
-import { ConlangMark, Phonemic } from './BrandMotifs'
+import { AboutLine, ConlangMark, LanguageSample, LoadingMark, Phonemic } from './BrandMotifs'
 
 interface LanguageEditorProps {
   initialLanguages: Language[]
@@ -120,8 +119,12 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
   const [activeTab, setActiveTab] = useState('overview')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [draftToDelete, setDraftToDelete] = useState<Draft | null>(null)
+  // False until drafts are read on mount, so "no language" shows as loading, not as empty.
+  const [ready, setReady] = useState(false)
   // Load drafts from localStorage on mount
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
+    setReady(true)
     // Load all local drafts
     const draftsJson = localStorage.getItem('languageDrafts')
     let drafts: Draft[] = []
@@ -958,13 +961,25 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
             )}
           </div>
         ) : (
-          <Card>
-            <CardContent className="py-12">
-              <div className="text-center text-muted-foreground">
-                Select a language or create a new one to start editing
+          ready ? (
+            <section className="mx-auto flex max-w-xl flex-col items-center gap-6 py-16 text-center">
+              <ConlangMark className="h-10 w-auto text-primary" />
+              <div className="space-y-2">
+                <h1 className="text-2xl font-bold tracking-tight">No language open</h1>
+                <p className="text-muted-foreground">
+                  Open one from the menu, or start a new one and see what its sounds make.
+                </p>
               </div>
-            </CardContent>
-          </Card>
+              <Button onClick={handleNewLanguage}>
+                <Plus className="h-4 w-4" />
+                New language
+              </Button>
+              <LanguageSample className="border-t pt-6" />
+              <AboutLine className="pt-4" />
+            </section>
+          ) : (
+            <LoadingMark label="Loading the editor…" className="justify-center py-24" />
+          )
         )}
       </div>
 

@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/dialog'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { toast } from 'sonner'
+import { LoadingMark } from '@/components/BrandMotifs'
 
 type PackPhrase = { id: string; english: string; gloss: string[]; category: string }
 
@@ -228,7 +229,7 @@ export function CommunityPhrasesTab({
               </div>
 
               {isLoading ? (
-                <p className="text-muted-foreground">Loading phrase packs...</p>
+                <LoadingMark label="Loading phrase packs…" />
               ) : filteredPacks.length === 0 ? (
                 <p className="text-muted-foreground">
                   No community phrase packs found. Be the first to create one!

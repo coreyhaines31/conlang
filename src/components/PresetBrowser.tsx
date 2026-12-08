@@ -19,6 +19,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { toast } from 'sonner'
+import { LoadingMark } from '@/components/BrandMotifs'
 
 interface PresetBrowserProps {
   definition: LanguageDefinition
@@ -234,7 +235,7 @@ export function PresetBrowser({
           <Card>
             <CardContent className="pt-6">
               {isLoading ? (
-                <p className="text-muted-foreground">Loading presets...</p>
+                <LoadingMark label="Loading presets…" />
               ) : filteredPresets.length === 0 ? (
                 <p className="text-muted-foreground">
                   No presets found. Be the first to publish one!

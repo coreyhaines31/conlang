@@ -24,6 +24,7 @@ import {
   Settings2,
 } from 'lucide-react'
 import { PHONOLOGY_PRESETS } from '@/lib/presets'
+import { LanguageSample } from '@/components/BrandMotifs'
 
 interface GeneratedWord {
   phonemic: string
@@ -404,6 +405,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
         <p className="text-muted-foreground text-lg">
           Build a constructed language from the ground up. Define sounds, create words, and bring your language to life.
         </p>
+        <LanguageSample className="pt-2" />
       </div>
 
       {/* Step 1: Name Your Language */}

@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { Textarea } from '@/components/ui/textarea'
+import { LoadingMark } from '@/components/BrandMotifs'
 
 interface VersionHistoryTabProps {
   languageId: string | null
@@ -193,7 +194,7 @@ export function VersionHistoryTab({
         </CardHeader>
         <CardContent>
           {isLoading && snapshots.length === 0 ? (
-            <p className="text-muted-foreground">Loading...</p>
+            <LoadingMark label="Loading snapshots…" />
           ) : snapshots.length === 0 ? (
             <p className="text-muted-foreground">
               No snapshots yet. Create one to save your current progress.
