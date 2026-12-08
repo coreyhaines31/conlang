@@ -24,7 +24,7 @@ import {
   Settings2,
 } from 'lucide-react'
 import { PHONOLOGY_PRESETS } from '@/lib/presets'
-import { LanguageSample, Phonemic } from '@/components/BrandMotifs'
+import { AboutLine, LanguageSample, Phonemic } from '@/components/BrandMotifs'
 
 interface GeneratedWord {
   phonemic: string
@@ -593,6 +593,8 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
           </div>
         </CardContent>
       </Card>
+
+      <AboutLine className="pb-2" />
     </div>
   )
 }
