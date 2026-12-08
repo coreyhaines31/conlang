@@ -187,4 +187,46 @@
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
   }
+  /* Selected text takes the brand sand, like a highlighted entry in a word list. */
+  ::selection {
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+}
+
+/* Loading mark: fades in after 200ms so fast loads never flash it, then writes its four strokes in turn. */
+@keyframes conlang-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes conlang-stroke {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+.conlang-loading {
+  animation: conlang-appear 200ms ease-out 200ms backwards;
+}
+.conlang-loading path {
+  animation: conlang-stroke 1.6s ease-in-out infinite;
+}
+.conlang-loading path:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.conlang-loading path:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.conlang-loading path:nth-child(4) {
+  animation-delay: 0.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .conlang-loading,
+  .conlang-loading path {
+    animation: none;
+  }
 }
