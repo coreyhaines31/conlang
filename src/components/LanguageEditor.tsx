@@ -57,6 +57,7 @@ import { TextGeneratorTab } from './tabs/TextGeneratorTab'
 import { Preset } from '@/lib/db/schema'
 import { LanguageSelector } from './LanguageSelector'
 import { SupportWidget } from './SupportWidget'
+import { ConlangMark, Phonemic } from './BrandMotifs'
 
 interface LanguageEditorProps {
   initialLanguages: Language[]
@@ -94,6 +95,20 @@ const newDraft = (): Draft => ({
 
 const withLocalId = (draft: Draft): Draft =>
   draft.localId ? draft : { ...draft, localId: crypto.randomUUID() }
+
+function Wordmark({ className }: { className?: string }) {
+  return (
+    <div className={cn('flex items-center gap-2', className)}>
+      <Link href="/" className="flex items-center gap-2 rounded-sm">
+        <ConlangMark className="h-6 w-auto" />
+        <span className="font-semibold text-lg">Conlang</span>
+      </Link>
+      <span aria-hidden="true" className="mt-1 text-xs text-muted-foreground">
+        <Phonemic>ˈkɒn.læŋ</Phonemic>
+      </span>
+    </div>
+  )
+}
 
 export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) {
   const [languages, setLanguages] = useState(initialLanguages)
@@ -496,10 +511,7 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
     <div className="flex h-screen bg-background overflow-hidden">
       {/* Mobile Header */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-card border-b px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <img src="/conlang-icon.svg" alt="Conlang" className="h-6 w-auto" />
-          <span className="font-semibold text-lg">Conlang</span>
-        </Link>
+        <Wordmark />
         <Button
           variant="ghost"
           size="icon"
@@ -530,10 +542,7 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
       )}>
         {/* Logo & Header - Hidden on mobile since we have the mobile header */}
         <div className="p-4 border-b hidden md:block">
-          <Link href="/" className="flex items-center gap-2 mb-3">
-            <img src="/conlang-icon.svg" alt="Conlang" className="h-6 w-auto" width={24} height={24} />
-            <span className="font-semibold text-lg">Conlang</span>
-          </Link>
+          <Wordmark className="mb-3" />
           <LanguageSelector
             currentLanguage={currentLanguage}
             savedLanguages={languages}
