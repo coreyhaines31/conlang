@@ -14,7 +14,7 @@ const exported = {
 
 test('importing a language file keeps its lexicon on the draft', async ({ app, screen, browser }) => {
   await app.open('/');
-  await expect(screen.getByRole('heading', 'Create Your Language')).toBeVisible();
+  await expect(screen.getByRole('heading', 'Every language starts with a handful of sounds.')).toBeVisible();
 
   // Import opens a detached file input; feed it the exported file instead of a native picker.
   await browser.evaluate((json) => {

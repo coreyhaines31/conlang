@@ -6,14 +6,9 @@ import { Button } from '@/components/ui/button'
 import {
   ChevronDown,
   ChevronRight,
-  Home,
-  Volume2,
-  BookOpen,
-  PenTool,
-  GitBranch,
   Wrench,
-  type LucideIcon,
 } from 'lucide-react'
+import { GrammarIcon, ScriptIcon, SoundsIcon, StartIcon, WordsIcon } from './BrandMotifs'
 
 interface NavItem {
   id: string
@@ -23,7 +18,7 @@ interface NavItem {
 interface NavCategory {
   id: string
   label: string
-  icon: LucideIcon
+  icon: React.ComponentType<{ className?: string }>
   items: NavItem[]
   defaultOpen?: boolean
 }
@@ -32,14 +27,14 @@ const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'overview',
     label: 'Overview',
-    icon: Home,
+    icon: StartIcon,
     items: [{ id: 'overview', label: 'Overview' }],
     defaultOpen: true,
   },
   {
     id: 'sounds',
     label: 'Sound System',
-    icon: Volume2,
+    icon: SoundsIcon,
     items: [
       { id: 'phonology', label: 'Phonology' },
       { id: 'phonotactics', label: 'Phonotactics' },
@@ -49,7 +44,7 @@ const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'vocabulary',
     label: 'Vocabulary',
-    icon: BookOpen,
+    icon: WordsIcon,
     items: [
       { id: 'lexicon', label: 'Lexicon' },
       { id: 'names', label: 'Names' },
@@ -59,7 +54,7 @@ const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'writing',
     label: 'Writing & Style',
-    icon: PenTool,
+    icon: ScriptIcon,
     items: [
       { id: 'script', label: 'Script' },
       { id: 'style', label: 'Style' },
@@ -68,7 +63,7 @@ const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'grammar',
     label: 'Grammar',
-    icon: GitBranch,
+    icon: GrammarIcon,
     items: [{ id: 'grammar', label: 'Morphology & Syntax' }],
   },
   {

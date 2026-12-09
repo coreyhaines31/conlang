@@ -167,7 +167,7 @@ export function ScriptTab({ definition, onUpdate }: ScriptTabProps) {
       {/* Draw Glyphs - Primary Action */}
       <Card>
         <CardHeader>
-          <CardTitle>✏️ Draw Glyphs</CardTitle>
+          <CardTitle>Draw glyphs</CardTitle>
           <CardDescription>
             Sketch a glyph and let AI clean it up, or use procedural stylization
           </CardDescription>

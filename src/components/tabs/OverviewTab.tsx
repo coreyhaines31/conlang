@@ -13,17 +13,22 @@ import {
   Star, 
   Lock, 
   Unlock,
-  Volume2,
-  BookOpen,
-  PenTool,
-  GitBranch,
-  Sparkles,
   ArrowRight,
-  Check,
-  Zap,
-  Settings2,
 } from 'lucide-react'
 import { PHONOLOGY_PRESETS } from '@/lib/presets'
+import {
+  AboutLine,
+  ArcDivider,
+  ArcWord,
+  GrammarIcon,
+  Phonemic,
+  SAMPLE_CONSONANTS,
+  SAMPLE_VOWELS,
+  SAMPLE_WORDS,
+  ScriptIcon,
+  SoundsIcon,
+  WordsIcon,
+} from '@/components/BrandMotifs'
 
 interface GeneratedWord {
   phonemic: string
@@ -46,12 +51,11 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
   const [wordCount, setWordCount] = useState(20)
   const [generatedWords, setGeneratedWords] = useState<GeneratedWord[]>([])
   const [generationSeed, setGenerationSeed] = useState(0)
-  const [selectedApproach, setSelectedApproach] = useState<ApproachType>(null)
+  const [selectedApproach, setSelectedApproach] = useState<ApproachType>('quick')
   const [selectedPreset, setSelectedPreset] = useState<string | null>(null)
 
   const definition = (language.definition || {}) as LanguageDefinition
   const hasPhonology = (definition.phonology?.consonants?.length ?? 0) > 0 || (definition.phonology?.vowels?.length ?? 0) > 0
-  const hasName = !!language.name
 
   const handleApplyPreset = (presetId: string) => {
     const preset = PHONOLOGY_PRESETS.find(p => p.id === presetId)
@@ -157,54 +161,15 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
   if (hasPhonology) {
     return (
       <div className="space-y-6">
-        {/* Name input if not set */}
-        {!hasName && (
-          <Card className="border-amber-200 bg-amber-50/50 dark:bg-amber-950/20">
-            <CardContent className="pt-4">
-              <Label className="text-amber-800 dark:text-amber-200">Name your language (optional)</Label>
-              <Input
-                type="text"
-                value={language.name || ''}
-                onChange={(e) => onUpdate({ ...language, name: e.target.value })}
-                placeholder="e.g., Elvish, Klingon, Dothraki..."
-                className="mt-2"
-              />
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Card>
-            <CardContent className="pt-4">
-              <div className="text-2xl font-bold">{definition.phonology?.consonants?.length || 0}</div>
-              <div className="text-sm text-muted-foreground">Consonants</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4">
-              <div className="text-2xl font-bold">{definition.phonology?.vowels?.length || 0}</div>
-              <div className="text-sm text-muted-foreground">Vowels</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4">
-              <div className="text-2xl font-bold">{definition.phonotactics?.syllableTemplates?.length || 0}</div>
-              <div className="text-sm text-muted-foreground">Syllable Types</div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4">
-              <div className="text-2xl font-bold">{generatedWords.length}</div>
-              <div className="text-sm text-muted-foreground">Words Generated</div>
-            </CardContent>
-          </Card>
-        </div>
+        <p className="font-mono text-sm text-muted-foreground">
+          {definition.phonology?.consonants?.length || 0} consonants · {definition.phonology?.vowels?.length || 0} vowels ·{' '}
+          {definition.phonotactics?.syllableTemplates?.length || 0} syllable shapes
+        </p>
 
         {/* Word Generation */}
         <Card>
           <CardHeader>
-            <CardTitle>Generate Words</CardTitle>
+            <CardTitle>Generate words</CardTitle>
             <CardDescription>Create words using your language&apos;s sound system</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -223,7 +188,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                 <span className="text-sm text-muted-foreground">words</span>
               </div>
               <Button onClick={handleGenerate} className="shrink-0">
-                <Sparkles className="h-4 w-4 mr-2" />
+                <WordsIcon className="h-4 w-4" />
                 Generate
               </Button>
             </div>
@@ -268,7 +233,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                       <div className="flex-1 grid grid-cols-2 gap-4">
                         <div>
                           <span className="text-xs text-muted-foreground block">Phonemic</span>
-                          <span className="font-mono">/{word.phonemic}/</span>
+                          <Phonemic>{word.phonemic}</Phonemic>
                         </div>
                         <div>
                           <span className="text-xs text-muted-foreground block">Written</span>
@@ -308,7 +273,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
         {/* Next Steps */}
         <Card>
           <CardHeader>
-            <CardTitle>Continue Building</CardTitle>
+            <CardTitle>Continue building</CardTitle>
             <CardDescription>Explore more features to flesh out your language</CardDescription>
           </CardHeader>
           <CardContent>
@@ -318,7 +283,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                 className="justify-start h-auto py-3 overflow-hidden w-full"
                 onClick={() => onNavigate?.('phonology')}
               >
-                <Volume2 className="h-5 w-5 text-muted-foreground shrink-0" />
+                <SoundsIcon className="h-5 w-5 text-muted-foreground shrink-0" />
                 <div className="text-left min-w-0">
                   <div className="font-medium">Sound System</div>
                   <div className="text-xs text-muted-foreground truncate">Refine phonology</div>
@@ -329,7 +294,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                 className="justify-start h-auto py-3 overflow-hidden w-full"
                 onClick={() => onNavigate?.('lexicon')}
               >
-                <BookOpen className="h-5 w-5 text-muted-foreground shrink-0" />
+                <WordsIcon className="h-5 w-5 text-muted-foreground shrink-0" />
                 <div className="text-left min-w-0">
                   <div className="font-medium">Vocabulary</div>
                   <div className="text-xs text-muted-foreground truncate">Build your lexicon</div>
@@ -340,7 +305,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                 className="justify-start h-auto py-3 overflow-hidden w-full"
                 onClick={() => onNavigate?.('script')}
               >
-                <PenTool className="h-5 w-5 text-muted-foreground shrink-0" />
+                <ScriptIcon className="h-5 w-5 text-muted-foreground shrink-0" />
                 <div className="text-left min-w-0">
                   <div className="font-medium">Writing System</div>
                   <div className="text-xs text-muted-foreground truncate">Create custom glyphs</div>
@@ -351,7 +316,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                 className="justify-start h-auto py-3 overflow-hidden w-full"
                 onClick={() => onNavigate?.('grammar')}
               >
-                <GitBranch className="h-5 w-5 text-muted-foreground shrink-0" />
+                <GrammarIcon className="h-5 w-5 text-muted-foreground shrink-0" />
                 <div className="text-left min-w-0">
                   <div className="font-medium">Grammar</div>
                   <div className="text-xs text-muted-foreground truncate">Morphology & syntax</div>
@@ -395,202 +360,116 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
     )
   }
 
-  // Onboarding flow for new languages
+  // Onboarding: the first thing a new visitor sees at conlang.app, so it shows the product working.
   return (
-    <div className="space-y-8 max-w-3xl mx-auto">
-      {/* Welcome Header */}
-      <div className="text-center space-y-3">
-        <h1 className="text-3xl font-bold tracking-tight">Create Your Language</h1>
-        <p className="text-muted-foreground text-lg">
-          Build a constructed language from the ground up. Define sounds, create words, and bring your language to life.
+    <div className="mx-auto max-w-3xl space-y-12 pb-4">
+      <header className="space-y-3 pt-4">
+        <h1 className="max-w-[22ch] text-3xl font-semibold sm:text-4xl tracking-tight text-balance">
+          Every language starts with a handful of sounds.
+        </h1>
+        <p className="max-w-[50ch] text-lg text-muted-foreground">
+          Pick them, and Conlang makes words from them. Nothing to sign up for: drafts stay in this browser.
         </p>
+      </header>
+
+      <figure className="space-y-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <Phonemic className="text-foreground">{SAMPLE_CONSONANTS}</Phonemic>
+          <span>+</span>
+          <Phonemic className="text-foreground">{SAMPLE_VOWELS} …</Phonemic>
+          <span aria-hidden="true">→</span>
+          <span className="sr-only">make words like</span>
+        </div>
+        <ul className="divide-y rounded-lg border bg-card">
+          {SAMPLE_WORDS.map((w, i) => (
+            <li key={w.phonemic} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-1.5 sm:grid-cols-[minmax(0,8rem)_minmax(0,1fr)_auto]">
+              <Phonemic className="hidden text-sm text-muted-foreground sm:inline">{w.phonemic}</Phonemic>
+              <span className="text-lg font-semibold tracking-tight">{w.orthographic}</span>
+              <ArcWord word={w.orthographic} delay={0.15 + i * 0.25} className="h-7 text-primary sm:h-9" />
+            </li>
+          ))}
+        </ul>
+        <figcaption className="text-xs text-muted-foreground">
+          Real output from the Elvish preset at seed 7. The letters are drawn from the logo&apos;s four arcs.
+        </figcaption>
+      </figure>
+
+      <section className="space-y-3 border-t pt-8">
+        <h2 id="onboarding-name" className="text-xl font-semibold tracking-tight">
+          <span aria-hidden="true" className="mr-3 font-mono text-base font-normal text-muted-foreground">1</span>Name your language
+        </h2>
+        <Input
+          type="text"
+          value={language.name || ''}
+          onChange={(e) => onUpdate({ ...language, name: e.target.value })}
+          placeholder="e.g., Eldarin, Klingon, Dothraki..."
+          aria-labelledby="onboarding-name"
+          className="h-11 text-lg"
+        />
+        <p className="text-sm text-muted-foreground">Optional. You can change it any time.</p>
+      </section>
+
+      <section className="space-y-4 border-t pt-8">
+        <h2 className="text-xl font-semibold tracking-tight">
+          <span aria-hidden="true" className="mr-3 font-mono text-base font-normal text-muted-foreground">2</span>Choose its sounds
+        </h2>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {([
+            ['quick', 'Quick start', 'Start from a preset sound style and generate words right away.'],
+            ['custom', 'Full control', 'Pick every consonant, vowel and syllable shape yourself.'],
+          ] as const).map(([id, title, body]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={selectedApproach === id}
+              onClick={() => setSelectedApproach(id)}
+              className={`rounded-md border px-4 py-3 text-left transition-colors hover:bg-muted ${
+                selectedApproach === id ? 'border-primary bg-secondary text-secondary-foreground hover:bg-secondary' : 'border-input'
+              }`}
+            >
+              <div className="font-medium">{title}</div>
+              <div className={`text-sm ${selectedApproach === id ? '' : 'text-muted-foreground'}`}>{body}</div>
+            </button>
+          ))}
+        </div>
+
+        {selectedApproach === 'quick' && (
+          <div className="space-y-2 pt-2">
+            <Label>Sound style</Label>
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+              {PHONOLOGY_PRESETS.map(preset => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => handleApplyPreset(preset.id)}
+                  className={`rounded-md border px-3 py-2.5 text-left transition-colors hover:bg-muted ${
+                    selectedPreset === preset.id ? 'border-primary bg-secondary text-secondary-foreground' : 'border-input'
+                  }`}
+                >
+                  <div className="text-sm font-medium">{preset.name}</div>
+                  <div className="truncate text-xs text-muted-foreground">{preset.description}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {selectedApproach === 'custom' && (
+          <div className="space-y-3 pt-2">
+            <p className="text-sm text-muted-foreground">Define your consonants and vowels in the sound system.</p>
+            <Button variant="outline" onClick={() => onNavigate?.('phonology')}>
+              <SoundsIcon className="h-4 w-4" />
+              Go to sound system
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
+      </section>
+
+      <div className="space-y-6 pt-4">
+        <ArcDivider />
+        <AboutLine />
       </div>
-
-      {/* Step 1: Name Your Language */}
-      <Card className={hasName ? 'border-primary/50 bg-primary/5' : ''}>
-        <CardHeader>
-          <div className="flex items-center gap-3">
-            {hasName ? (
-              <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center">
-                <Check className="h-5 w-5 text-primary-foreground" />
-              </div>
-            ) : (
-              <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold">
-                1
-              </div>
-            )}
-            <div>
-              <CardTitle>Name Your Language</CardTitle>
-              <CardDescription>What will your language be called?</CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <Input
-            type="text"
-            value={language.name || ''}
-            onChange={(e) => onUpdate({ ...language, name: e.target.value })}
-            placeholder="e.g., Eldarin, Klingon, Dothraki..."
-            className="text-lg"
-          />
-        </CardContent>
-      </Card>
-
-      {/* Step 2: Choose Your Approach */}
-      {(hasName || !hasPhonology) && (
-        <Card className={hasPhonology ? 'border-primary/50 bg-primary/5' : ''}>
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              {hasPhonology ? (
-                <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center">
-                  <Check className="h-5 w-5 text-primary-foreground" />
-                </div>
-              ) : (
-                <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold">
-                  2
-                </div>
-              )}
-              <div>
-                <CardTitle>Choose Your Approach</CardTitle>
-                <CardDescription>How detailed do you want to get?</CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid md:grid-cols-2 gap-4">
-              {/* Quick Start */}
-              <button
-                onClick={() => setSelectedApproach('quick')}
-                className={`p-4 rounded-lg border-2 text-left transition-all hover:border-primary/50 ${
-                  selectedApproach === 'quick' ? 'border-primary bg-primary/5' : 'border-border'
-                }`}
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Zap className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="font-semibold">Quick Start</div>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Choose a preset sound system and start generating words immediately. Perfect for beginners or quick projects.
-                </p>
-              </button>
-
-              {/* Custom */}
-              <button
-                onClick={() => setSelectedApproach('custom')}
-                className={`p-4 rounded-lg border-2 text-left transition-all hover:border-primary/50 ${
-                  selectedApproach === 'custom' ? 'border-primary bg-primary/5' : 'border-border'
-                }`}
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Settings2 className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="font-semibold">Full Control</div>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Define every consonant, vowel, and syllable pattern yourself. For linguists and detailed worldbuilders.
-                </p>
-              </button>
-            </div>
-
-            {/* Quick Start Presets */}
-            {selectedApproach === 'quick' && (
-              <div className="space-y-3 pt-4 border-t">
-                <Label>Choose a sound style:</Label>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                  {PHONOLOGY_PRESETS.map(preset => (
-                    <button
-                      key={preset.id}
-                      onClick={() => handleApplyPreset(preset.id)}
-                      className={`p-3 rounded-lg border text-left transition-all hover:border-primary/50 ${
-                        selectedPreset === preset.id ? 'border-primary bg-primary/5' : 'border-border'
-                      }`}
-                    >
-                      <div className="font-medium text-sm">{preset.name}</div>
-                      <div className="text-xs text-muted-foreground truncate">{preset.description}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Custom - Go to Sound System */}
-            {selectedApproach === 'custom' && (
-              <div className="pt-4 border-t">
-                <p className="text-sm text-muted-foreground mb-3">
-                  Head to the Sound System section to define your consonants and vowels.
-                </p>
-                <Button variant="outline" onClick={() => onNavigate?.('phonology')}>
-                  <Volume2 className="h-4 w-4 mr-2" />
-                  Go to Sound System
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Button>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      )}
-
-      {/* What You Can Build */}
-      <Card>
-        <CardHeader>
-          <CardTitle>What You Can Build</CardTitle>
-          <CardDescription>Explore all the features available to you</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="flex gap-3">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <Volume2 className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <div className="font-medium">Sound System</div>
-                <div className="text-sm text-muted-foreground">
-                  Define consonants, vowels, syllable structures, and phonological rules.
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-3">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <BookOpen className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <div className="font-medium">Vocabulary</div>
-                <div className="text-sm text-muted-foreground">
-                  Generate words, build a lexicon, create names for people and places.
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-3">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <PenTool className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <div className="font-medium">Writing System</div>
-                <div className="text-sm text-muted-foreground">
-                  Design custom glyphs, draw your own script, or use AI to refine sketches.
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-3">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <GitBranch className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <div className="font-medium">Grammar</div>
-                <div className="text-sm text-muted-foreground">
-                  Add prefixes, suffixes, define word order, and create grammatical rules.
-                </div>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   )
 }
