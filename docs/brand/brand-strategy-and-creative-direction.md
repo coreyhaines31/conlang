@@ -1,13 +1,13 @@
 # Conlang: brand strategy and creative direction
 
-*December 2026 · Status: options for Corey to pick from · Docs only, nothing built yet*
+*December 2026 · Status: direction chosen (Constructed Letter, picked by Corey on 2026-12-09) · Docs only, nothing built yet*
 *Companion: [`brand-motifs.html`](./brand-motifs.html) (open it in a browser) and its screenshot [`brand-motifs.png`](./brand-motifs.png)*
 
 ## TL;DR
 
 - **Emotional target:** the quiet thrill of the first word in a language nobody has ever spoken. *Wonder* (a private world is starting), *authorship* (it's mine, it's deliberate), and *ease* (a workbench, not a textbook).
 - **Muses:** Tolkien's Tengwar drafting sheets, a calligrapher's ruled practice page, the Oxford dictionary entry, and the IPA chart.
-- **Recommended concept: Constructed Letter.** The logo's four arcs become a construction kit for glyphs, icons, dividers and the loader, all drawn stroke by stroke. It turns what the product makes (sounds → words → letters) into the decoration.
+- **Chosen concept: Constructed Letter** (picked by Corey). The logo's four arcs become a construction kit for glyphs, icons, dividers and the loader, all drawn stroke by stroke. It turns what the product makes (sounds → words → letters) into the decoration.
 - **Palette:** keep today's umber `#644A40` (action) and sand `#FFDFB5` (selection) on warm paper `#FAF8F5` with ink `#1F1B18`. Status colors appear only for status.
 - **Type:** Inter for everything, Noto Sans Mono for sounds and IPA. Both cover the full IPA set; the Geist that ships today doesn't, and isn't even applied.
 - **Motifs:** the arc script (a word written in logo strokes), the cup-and-cap divider, `/slashes/` around sounds, and the dictionary footer line. None of them appear inside the editor's forms.
@@ -228,9 +228,8 @@ Suggested order once a motif is picked: tokens and fonts first (one PR, no layou
 
 ## 8. Open questions for Corey
 
-1. **Which motif:** 1 Constructed Letter (recommended), 2 Reference Grammar, or 3 Sound Chart?
-2. **Keep umber and sand?** Option 1 keeps them; 2 and 3 replace them.
-3. **Switch to Inter + Noto Sans Mono and drop Geist?** It's a fix as much as a taste call: IPA glyphs fall back to system fonts today.
-4. **How far does the arc script go?** My call: samples, empty states, loader, share page and OG only. Should a user be able to adopt it as a starter script for their own language?
-5. **Is my read of the audience right?** I assumed worldbuilders first and hobby linguists second. If linguists matter more, Sound Chart gets stronger.
-6. **Reorder onboarding?** My recommendation puts the sample and presets before the name field. That changes the flow, not only the look.
+Decided: **Constructed Letter**. That settles the motif, keeps umber and sand, and moves type to Inter + Noto Sans Mono (dropping Geist), since all three are part of option 1. Still open:
+
+1. **How far does the arc script go?** My call: samples, empty states, loader, share page and OG only. Should a user be able to adopt it as a starter script for their own language?
+2. **Is my read of the audience right?** I assumed worldbuilders first and hobby linguists second. If linguists matter more, Sound Chart gets stronger.
+3. **Reorder onboarding?** My recommendation puts the sample and presets before the name field. That changes the flow, not only the look.
