@@ -450,7 +450,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                   }`}
                 >
                   <div className="text-sm font-medium">{preset.name}</div>
-                  <div className="truncate text-xs text-muted-foreground">{preset.description}</div>
+                  <div className="line-clamp-2 text-xs text-muted-foreground">{preset.description}</div>
                 </button>
               ))}
             </div>
