@@ -6,9 +6,8 @@ import { Button } from '@/components/ui/button'
 import {
   ChevronDown,
   ChevronRight,
-  Wrench,
 } from 'lucide-react'
-import { GrammarIcon, ScriptIcon, SoundsIcon, StartIcon, WordsIcon } from './BrandMotifs'
+import { GrammarIcon, ScriptIcon, SoundsIcon, StartIcon, ToolsIcon, WordsIcon } from './BrandMotifs'
 
 interface NavItem {
   id: string
@@ -69,7 +68,7 @@ const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'tools',
     label: 'Tools',
-    icon: Wrench,
+    icon: ToolsIcon,
     items: [
       { id: 'generator', label: 'Text Generator' },
       { id: 'history', label: 'Version History' },
