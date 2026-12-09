@@ -14,12 +14,14 @@ interface VersionHistoryTabProps {
   languageId: string | null
   isAuthenticated: boolean
   onRestore?: () => void
+  onSignIn?: () => void
 }
 
 export function VersionHistoryTab({ 
   languageId, 
   isAuthenticated,
-  onRestore 
+  onRestore,
+  onSignIn,
 }: VersionHistoryTabProps) {
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const [pendingRestoreId, setPendingRestoreId] = useState<string | null>(null)
@@ -114,8 +116,13 @@ export function VersionHistoryTab({
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">
-            Sign in and save your language to use version history.
+            Create a free account and save your language to keep snapshots of it.
           </p>
+          {onSignIn && (
+            <Button variant="outline" className="mt-4" onClick={onSignIn}>
+              Create account
+            </Button>
+          )}
         </CardContent>
       </Card>
     )

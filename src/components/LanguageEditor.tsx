@@ -845,6 +845,7 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
                 entries={lexiconEntries}
                 onEntriesChange={setLexiconEntries}
                 user={user}
+                onSignIn={() => setShowAuthModal(true)}
               />
             )}
 
@@ -923,6 +924,7 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
                 languageId={currentLanguage.id || null}
                 isAuthenticated={!!user}
                 onRestore={() => window.location.reload()}
+                onSignIn={() => setShowAuthModal(true)}
               />
             )}
 

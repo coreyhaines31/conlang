@@ -38,9 +38,10 @@ interface LexiconTabProps {
   entries: LexiconEntry[]
   onEntriesChange: (entries: LexiconEntry[]) => void
   user: AuthUser | null
+  onSignIn?: () => void
 }
 
-export function LexiconTab({ languageId, entries, onEntriesChange, user }: LexiconTabProps) {
+export function LexiconTab({ languageId, entries, onEntriesChange, user, onSignIn }: LexiconTabProps) {
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const [searchTerm, setSearchTerm] = useState('')
   const [editingEntry, setEditingEntry] = useState<LexiconEntry | null>(null)
@@ -122,10 +123,17 @@ export function LexiconTab({ languageId, entries, onEntriesChange, user }: Lexic
   if (!user || !languageId) {
     return (
       <Card>
-        <CardContent className="py-12">
-          <div className="text-center text-muted-foreground">
-            Log in and save your language to manage the lexicon
-          </div>
+        <CardContent className="space-y-4 py-12 text-center">
+          <p className="text-muted-foreground">
+            {user
+              ? 'Save this language to start its lexicon.'
+              : 'A lexicon keeps your words, meanings and notes. Create a free account and save this language to start one.'}
+          </p>
+          {!user && onSignIn && (
+            <Button variant="outline" onClick={onSignIn}>
+              Create account
+            </Button>
+          )}
         </CardContent>
       </Card>
     )
