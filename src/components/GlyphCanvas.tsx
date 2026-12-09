@@ -465,7 +465,7 @@ export function GlyphCanvas({ onSave, phoneme = '' }: GlyphCanvasProps) {
           disabled={paths.length === 0 || isProcessing}
           className="flex-1"
         >
-          {isProcessing ? 'Processing…' : useAI ? '✨ Generate with AI' : 'Stylize'}
+          {isProcessing ? 'Processing…' : useAI ? 'Generate with AI' : 'Stylize'}
         </Button>
       </div>
 

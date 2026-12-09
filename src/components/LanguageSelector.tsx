@@ -54,7 +54,7 @@ export function LanguageSelector({
         size="sm"
       >
         <Plus className="h-4 w-4 mr-2" />
-        New Language
+        New language
       </Button>
     )
   }
@@ -152,7 +152,7 @@ export function LanguageSelector({
           className="cursor-pointer"
         >
           <Plus className="h-4 w-4 mr-2" />
-          New Language
+          New language
           {!canCreateNew && (
             <span className="ml-auto text-xs text-muted-foreground">Max {MAX_LANGUAGES}</span>
           )}
