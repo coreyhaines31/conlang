@@ -755,9 +755,9 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
       </div>
 
       {/* Main Editor */}
-      <div className="flex-1 overflow-y-auto p-4 md:p-6 pt-16 md:pt-6">
+      <div className="flex flex-1 flex-col overflow-y-auto p-4 md:p-6 pt-16 md:pt-6">
         {currentLanguage ? (
-          <div className={cn('mx-auto w-full space-y-4', isOnboarding ? 'max-w-6xl' : 'max-w-5xl')}>
+          <div className={cn('mx-auto w-full space-y-4', isOnboarding ? 'flex max-w-6xl flex-1 flex-col' : 'max-w-5xl')}>
             {/* Only show header name when not in onboarding mode */}
             {(() => {
               if (isOnboarding) return null
