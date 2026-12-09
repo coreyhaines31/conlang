@@ -25,7 +25,7 @@ export function Wordmark({ className }: { className?: string }) {
     <span className={cn('flex items-center gap-2', className)}>
       <ConlangMark className="h-6 w-auto" />
       <span className="text-lg font-semibold tracking-tight">Conlang</span>
-      <span aria-hidden="true" className="mt-0.5 text-xs text-muted-foreground">
+      <span aria-hidden="true" className="mt-0.5 whitespace-nowrap text-xs text-muted-foreground">
         <Phonemic>ˈkɒn.læŋ</Phonemic>
       </span>
     </span>
@@ -91,11 +91,16 @@ function arcTokens(word: string): string[] {
   return tokens
 }
 
+// The strokes for a word in the arc script: one {d, x} per stroke, in writing order, on a 24-unit cell.
+export function arcGlyphs(word: string): { strokes: Array<{ d: string; x: number }>; width: number } {
+  const tokens = arcTokens(word)
+  const strokes = tokens.flatMap((t, i) => (GLYPHS[t] ?? 'S').split('').map(k => ({ d: KIT[k], x: i * CELL })))
+  return { strokes, width: tokens.length * CELL }
+}
+
 // A word written in the arc script on a ruled baseline, drawn stroke by stroke. Decorative only.
 export function ArcWord({ word, className, delay = 0 }: { word: string; className?: string; delay?: number }) {
-  const tokens = arcTokens(word)
-  const width = tokens.length * CELL
-  let stroke = 0
+  const { strokes, width } = arcGlyphs(word)
   return (
     <svg
       viewBox={`-2 -2 ${width} 32`}
@@ -107,17 +112,15 @@ export function ArcWord({ word, className, delay = 0 }: { word: string; classNam
       className={cn('arc-write h-8 w-auto', className)}
     >
       <line x1={-2} y1={28} x2={width - 2} y2={28} strokeWidth={0.6} opacity={0.25} />
-      {tokens.map((t, i) =>
-        (GLYPHS[t] ?? 'S').split('').map(k => (
-          <path
-            key={`${i}-${k}`}
-            d={KIT[k]}
-            pathLength={1}
-            transform={`translate(${i * CELL} 0)`}
-            style={{ '--arc-delay': `${delay + 0.07 * stroke++}s` } as CSSProperties}
-          />
-        ))
-      )}
+      {strokes.map(({ d, x }, i) => (
+        <path
+          key={i}
+          d={d}
+          pathLength={1}
+          transform={`translate(${x} 0)`}
+          style={{ '--arc-delay': `${delay + 0.07 * i}s` } as CSSProperties}
+        />
+      ))}
     </svg>
   )
 }
