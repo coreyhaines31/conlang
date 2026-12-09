@@ -85,11 +85,11 @@ export function PhonologyTab({ definition, onUpdate }: PhonologyTabProps) {
               <Button
                 key={preset.name}
                 variant="outline"
-                className="h-auto py-2 flex flex-col items-start text-left"
+                className="h-auto min-w-0 flex-col items-start whitespace-normal py-2 text-left"
                 onClick={() => applyPreset(preset)}
               >
                 <span className="font-medium">{preset.name}</span>
-                <span className="text-xs text-muted-foreground line-clamp-1">
+                <span className="w-full truncate text-xs text-muted-foreground">
                   {preset.description}
                 </span>
               </Button>
