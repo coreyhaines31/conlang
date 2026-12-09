@@ -181,11 +181,22 @@ export const SAMPLE_VOWELS = ELVISH.phonology.vowels.slice(0, 5).join(' ')
 // Understated about line, set like a dictionary entry.
 export function AboutLine({ className }: { className?: string }) {
   return (
-    <footer className={cn('flex items-center gap-3 text-xs text-muted-foreground', className)}>
+    <footer className={cn('flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground', className)}>
       <ConlangMark className="h-4 w-auto shrink-0 text-foreground" />
-      <span>
+      <span className="min-w-0 flex-1">
         <span className="font-semibold text-foreground">conlang</span> <Phonemic>ˈkɒn.læŋ</Phonemic> <i>n.</i> a language
         made on purpose. Free to build here, and yours to share.
+      </span>
+      <span>
+        Made by{' '}
+        <a
+          href="https://corey.co"
+          target="_blank"
+          rel="noopener"
+          className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
+        >
+          Corey
+        </a>
       </span>
     </footer>
   )

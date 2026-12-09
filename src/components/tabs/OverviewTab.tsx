@@ -362,7 +362,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
 
   // Onboarding: the first thing a new visitor sees at conlang.app, so it shows the product working.
   return (
-    <div className="mx-auto max-w-3xl space-y-12 pb-4 xl:grid xl:max-w-none xl:grid-cols-2 xl:gap-x-16 xl:gap-y-10 xl:space-y-0">
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col space-y-12 pb-4 xl:grid xl:max-w-none xl:grid-cols-2 xl:grid-rows-[1fr_auto] xl:gap-x-16 xl:gap-y-10 xl:space-y-0">
       <div className="space-y-12 xl:space-y-10">
       <header className="space-y-3 pt-4">
         <h1 className="max-w-[22ch] text-3xl font-semibold sm:text-4xl tracking-tight text-balance">
@@ -470,7 +470,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
       </section>
       </div>
 
-      <div className="space-y-6 pt-4 xl:col-span-2">
+      <div className="mt-auto space-y-6 pt-4 xl:col-span-2">
         <ArcDivider />
         <AboutLine />
       </div>
