@@ -59,7 +59,7 @@ export default async function PublicLanguagePage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-3xl space-y-12 px-4 py-8">
+      <div className="mx-auto flex min-h-screen max-w-3xl flex-col space-y-12 px-4 py-8">
         <nav className="flex items-center justify-between gap-4">
           <Link href="/" className="rounded-sm" aria-label="Conlang editor">
             <Wordmark />
@@ -198,7 +198,7 @@ export default async function PublicLanguagePage({ params }: PageProps) {
           </section>
         )}
 
-        <footer className="space-y-6 pt-4">
+        <footer className="mt-auto space-y-6 pt-4">
           <ArcDivider />
           <AboutLine />
           <p className="font-mono text-xs text-muted-foreground">
