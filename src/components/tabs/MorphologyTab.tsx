@@ -302,7 +302,7 @@ export function MorphologyTab({ definition, onUpdate }: MorphologyTabProps) {
                     {affixes.map(affix => (
                       <div
                         key={affix.id}
-                        className="flex items-center gap-2 px-3 py-1 bg-secondary rounded-md"
+                        className="flex items-center gap-2 px-3 py-1 bg-muted rounded-md"
                       >
                         <span className="text-xs text-muted-foreground">{affix.type}:</span>
                         <span className="font-mono">{affix.form}</span>
@@ -346,7 +346,7 @@ export function MorphologyTab({ definition, onUpdate }: MorphologyTabProps) {
               {morphology.affixes.map(affix => (
                 <div
                   key={affix.id}
-                  className="p-2 border rounded bg-secondary/30"
+                  className="p-2 border rounded bg-muted"
                 >
                   <div className="text-xs text-muted-foreground">
                     {affix.category}: {affix.value}
@@ -371,7 +371,7 @@ export function MorphologyTab({ definition, onUpdate }: MorphologyTabProps) {
         </CardHeader>
         <CardContent>
           <div className="space-y-2 font-mono">
-            <div className="p-2 bg-secondary rounded">
+            <div className="p-2 bg-muted rounded">
               <span className="text-xs text-muted-foreground block">Basic sentence:</span>
               {syntax.wordOrder === 'SVO' && 'The cat sees the dog'}
               {syntax.wordOrder === 'SOV' && 'The cat the dog sees'}
@@ -381,13 +381,13 @@ export function MorphologyTab({ definition, onUpdate }: MorphologyTabProps) {
               {syntax.wordOrder === 'OVS' && 'The dog sees the cat'}
               {syntax.wordOrder === 'free' && 'The cat sees the dog (flexible)'}
             </div>
-            <div className="p-2 bg-secondary rounded">
+            <div className="p-2 bg-muted rounded">
               <span className="text-xs text-muted-foreground block">Adjective + noun:</span>
               {syntax.adjectivePosition === 'before' 
                 ? 'big house' 
                 : 'house big'}
             </div>
-            <div className="p-2 bg-secondary rounded">
+            <div className="p-2 bg-muted rounded">
               <span className="text-xs text-muted-foreground block">Adposition:</span>
               {syntax.adpositionType === 'preposition' && 'to the house'}
               {syntax.adpositionType === 'postposition' && 'the house to'}

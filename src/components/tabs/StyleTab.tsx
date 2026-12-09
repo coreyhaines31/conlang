@@ -133,7 +133,7 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
         <CardHeader>
           <CardTitle>Phoneme Preferences</CardTitle>
           <CardDescription>
-            Click to mark phonemes as preferred (green) or avoided (red)
+            Mark sounds to use more often (+) or avoid (−)
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -154,13 +154,13 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
                       }}
                       className={`px-2 py-1 rounded-t font-mono text-sm border-b-0 ${
                         isPreferred 
-                          ? 'bg-green-500 text-white' 
-                          : 'bg-secondary hover:bg-secondary/80'
+                          ? 'bg-primary text-primary-foreground' 
+                          : 'bg-muted hover:bg-border'
                       }`}
                     >
                       +
                     </button>
-                    <span className="px-3 py-1 bg-secondary font-mono">{c}</span>
+                    <span className="px-3 py-1 bg-muted font-mono">{c}</span>
                     <button
                       onClick={() => {
                         if (isPreferred) {
@@ -170,8 +170,8 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
                       }}
                       className={`px-2 py-1 rounded-b font-mono text-sm border-t-0 ${
                         isAvoided 
-                          ? 'bg-red-500 text-white' 
-                          : 'bg-secondary hover:bg-secondary/80'
+                          ? 'bg-destructive text-white' 
+                          : 'bg-muted hover:bg-border'
                       }`}
                     >
                       −
@@ -199,13 +199,13 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
                       }}
                       className={`px-2 py-1 rounded-t font-mono text-sm border-b-0 ${
                         isPreferred 
-                          ? 'bg-green-500 text-white' 
-                          : 'bg-secondary hover:bg-secondary/80'
+                          ? 'bg-primary text-primary-foreground' 
+                          : 'bg-muted hover:bg-border'
                       }`}
                     >
                       +
                     </button>
-                    <span className="px-3 py-1 bg-secondary font-mono">{v}</span>
+                    <span className="px-3 py-1 bg-muted font-mono">{v}</span>
                     <button
                       onClick={() => {
                         if (isPreferred) {
@@ -215,8 +215,8 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
                       }}
                       className={`px-2 py-1 rounded-b font-mono text-sm border-t-0 ${
                         isAvoided 
-                          ? 'bg-red-500 text-white' 
-                          : 'bg-secondary hover:bg-secondary/80'
+                          ? 'bg-destructive text-white' 
+                          : 'bg-muted hover:bg-border'
                       }`}
                     >
                       −
@@ -330,7 +330,7 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
             <div className="space-y-2">
               <Label className="text-sm">Active Rules</Label>
               {rules.map(rule => (
-                <div key={rule.id} className="flex items-center gap-2 p-2 bg-secondary rounded">
+                <div key={rule.id} className="flex items-center gap-2 p-2 bg-muted rounded">
                   <Checkbox
                     checked={rule.enabled}
                     onCheckedChange={() => toggleRule(rule.id)}
@@ -405,7 +405,7 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
               {previewWords.map((word, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 bg-secondary text-secondary-foreground rounded-md font-mono"
+                  className="px-3 py-1 bg-muted rounded-md font-mono"
                 >
                   {word}
                 </span>

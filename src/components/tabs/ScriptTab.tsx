@@ -419,7 +419,7 @@ export function ScriptTab({ definition, onUpdate }: ScriptTabProps) {
             />
           </div>
 
-          <div className="border rounded-lg p-4 min-h-24 bg-secondary/20">
+          <div className="border rounded-lg p-4 min-h-24 bg-card">
             <div
               className="flex flex-wrap items-center"
               style={{
