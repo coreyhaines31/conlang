@@ -93,7 +93,7 @@ export function ShareDialog({
                   aria-describedby="share-url-description"
                 />
                 <Button onClick={handleCopy} aria-label={copied ? 'Copied to clipboard' : 'Copy link to clipboard'}>
-                  {copied ? '✓ Copied!' : 'Copy'}
+                  {copied ? 'Copied' : 'Copy'}
                 </Button>
               </div>
               <p id="share-url-description" className="text-xs text-muted-foreground">
