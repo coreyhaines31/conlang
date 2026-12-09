@@ -33,11 +33,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { EditorNavigation } from './EditorNavigation'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
-import { Globe, Lock, Copy, Trash2, Menu, X, User as UserIcon, LogOut } from 'lucide-react'
+import { Globe, Lock, Copy, Trash2, Menu, X, User as UserIcon, LogOut, Plus } from 'lucide-react'
 import { generateWords, LanguageDefinition } from '@/lib/generator'
 import { OverviewTab } from './tabs/OverviewTab'
 import { PhonologyTab } from './tabs/PhonologyTab'
@@ -57,6 +56,7 @@ import { TextGeneratorTab } from './tabs/TextGeneratorTab'
 import { Preset } from '@/lib/db/schema'
 import { LanguageSelector } from './LanguageSelector'
 import { SupportWidget } from './SupportWidget'
+import { ArcWord, LoadingMark, Wordmark } from './BrandMotifs'
 
 interface LanguageEditorProps {
   initialLanguages: Language[]
@@ -105,15 +105,18 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
   const [activeTab, setActiveTab] = useState('overview')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [draftToDelete, setDraftToDelete] = useState<Draft | null>(null)
+  // False until drafts are read on mount, so "no language" shows as loading, not as empty.
+  const [ready, setReady] = useState(false)
   // Load drafts from localStorage on mount
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
+    setReady(true)
     // Load all local drafts
     const draftsJson = localStorage.getItem('languageDrafts')
     let drafts: Draft[] = []
     if (draftsJson) {
       try {
         drafts = (JSON.parse(draftsJson) as Draft[]).map(withLocalId)
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
         setLocalDrafts(drafts)
         localStorage.setItem('languageDrafts', JSON.stringify(drafts))
       } catch (e) {
@@ -496,9 +499,8 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
     <div className="flex h-screen bg-background overflow-hidden">
       {/* Mobile Header */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-card border-b px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <img src="/conlang-icon.svg" alt="Conlang" className="h-6 w-auto" />
-          <span className="font-semibold text-lg">Conlang</span>
+        <Link href="/" className="rounded-sm">
+          <Wordmark />
         </Link>
         <Button
           variant="ghost"
@@ -530,9 +532,8 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
       )}>
         {/* Logo & Header - Hidden on mobile since we have the mobile header */}
         <div className="p-4 border-b hidden md:block">
-          <Link href="/" className="flex items-center gap-2 mb-3">
-            <img src="/conlang-icon.svg" alt="Conlang" className="h-6 w-auto" width={24} height={24} />
-            <span className="font-semibold text-lg">Conlang</span>
+          <Link href="/" className="mb-3 block rounded-sm">
+            <Wordmark />
           </Link>
           <LanguageSelector
             currentLanguage={currentLanguage}
@@ -769,8 +770,8 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
                     onChange={(e) =>
                       setCurrentLanguage(prev => ({ ...prev, name: e.target.value }))
                     }
-                    placeholder="Language Name"
-                    className="text-2xl font-bold border-none shadow-none px-0 h-auto"
+                    placeholder="Name your language"
+                    className="h-auto border-none px-0 text-2xl font-semibold tracking-tight shadow-none md:text-2xl placeholder:font-normal"
                   />
                   {currentLanguage.slug && currentLanguage.isPublic && typeof window !== 'undefined' && (
                     <div className="text-sm text-muted-foreground mt-1">
@@ -949,13 +950,19 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
             )}
           </div>
         ) : (
-          <Card>
-            <CardContent className="py-12">
-              <div className="text-center text-muted-foreground">
-                Select a language or create a new one to start editing
-              </div>
-            </CardContent>
-          </Card>
+          ready ? (
+            <section className="max-w-xl space-y-5 py-16">
+              <h1 className="text-3xl font-semibold tracking-tight">No language open</h1>
+              <p className="text-muted-foreground">Open one from the menu, or start a new one and see what its sounds make.</p>
+              <Button onClick={handleNewLanguage}>
+                <Plus className="h-4 w-4" />
+                New language
+              </Button>
+              <ArcWord word="veyran" className="h-9 text-primary" />
+            </section>
+          ) : (
+            <LoadingMark label="Loading the editor…" className="py-24" />
+          )
         )}
       </div>
 

@@ -3,7 +3,7 @@ import { expect } from 'e2e';
 
 test('a visitor creates a language and generates words', async ({ app, agent, screen, browser }) => {
   await app.open('/');
-  await expect(screen.getByRole('heading', 'Create Your Language')).toBeVisible();
+  await expect(screen.getByRole('heading', 'Every language starts with a handful of sounds.')).toBeVisible();
 
   await agent.act('name the language {name}, choose Quick Start, and pick any sound style', {
     params: { name: 'Eldarin' },
