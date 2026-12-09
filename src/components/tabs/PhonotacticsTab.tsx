@@ -159,7 +159,7 @@ export function PhonotacticsTab({ definition, onUpdate }: PhonotacticsTabProps) 
                 return (
                   <div
                     key={i}
-                    className="flex items-center gap-3 px-3 py-2 bg-secondary rounded-md"
+                    className="flex items-center gap-3 px-3 py-2 bg-muted rounded-md"
                   >
                     <code className="font-mono min-w-16">{t.template}</code>
                     <div className="flex items-center gap-2 flex-1">
@@ -231,7 +231,7 @@ export function PhonotacticsTab({ definition, onUpdate }: PhonotacticsTabProps) 
               phonotactics.forbiddenSequences.map((s, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-1 px-3 py-1 bg-secondary rounded-md"
+                  className="flex items-center gap-1 px-3 py-1 bg-muted rounded-md"
                 >
                   <span className="font-mono">{s}</span>
                   <button
@@ -264,7 +264,7 @@ export function PhonotacticsTab({ definition, onUpdate }: PhonotacticsTabProps) 
               {previewWords.map((word, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 bg-secondary text-secondary-foreground rounded-md font-mono"
+                  className="px-3 py-1 bg-muted rounded-md font-mono"
                 >
                   {word}
                 </span>

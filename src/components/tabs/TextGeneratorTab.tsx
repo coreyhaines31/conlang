@@ -224,7 +224,7 @@ export function TextGeneratorTab({
           </div>
 
           {!hasMorphology && (
-            <div className="p-3 mb-4 bg-amber-100 dark:bg-amber-900 rounded-md text-sm">
+            <div className="p-3 mb-4 bg-muted text-muted-foreground rounded-md text-sm">
               <strong>Tip:</strong> Add affixes in the Grammar tab to enable inflection.
               Without morphology, words will appear in their base forms.
             </div>
@@ -265,7 +265,7 @@ export function TextGeneratorTab({
                   {clause.words.map((word, wordIndex) => (
                     <div
                       key={word.id}
-                      className="grid grid-cols-12 gap-2 items-start p-3 bg-secondary/30 rounded"
+                      className="grid grid-cols-12 gap-2 items-start p-3 bg-muted rounded"
                     >
                       {/* Gloss */}
                       <div className="col-span-3">
@@ -423,7 +423,7 @@ export function TextGeneratorTab({
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="p-3 bg-secondary/50 rounded text-sm font-mono">
+            <div className="p-3 bg-muted rounded text-sm font-mono">
               <strong>Format:</strong> ROLE:gloss[FEATURES]<br />
               <strong>Example:</strong> DET:the S:cat[SG] V:see[PAST.3RD] DET:the O:dog[PL]<br />
               <strong>Features:</strong> SG/PL/DU (number), PAST/PRES/FUT (tense), 1ST/2ND/3RD (person), NOM/ACC/DAT/GEN (case), NEG, DIM
@@ -491,7 +491,7 @@ export function TextGeneratorTab({
             </div>
 
             {/* Main output */}
-            <div className="space-y-2 p-4 bg-secondary/30 rounded-lg">
+            <div className="space-y-2 p-4 bg-muted rounded-lg">
               {showPhonemic && (
                 <div className="font-mono text-lg">
                   /{result.fullPhonemic}/
@@ -513,7 +513,7 @@ export function TextGeneratorTab({
             {showBreakdown && (
               <div className="border rounded-lg overflow-hidden">
                 <table className="w-full text-sm">
-                  <thead className="bg-secondary">
+                  <thead className="bg-muted">
                     <tr>
                       <th className="px-3 py-2 text-left">Gloss</th>
                       <th className="px-3 py-2 text-left">Role</th>
@@ -542,8 +542,8 @@ export function TextGeneratorTab({
                           </td>
                           <td className="px-3 py-2">
                             {word.isFromLexicon 
-                              ? <span className="text-green-600">Lexicon</span>
-                              : <span className="text-amber-600">Generated</span>}
+                              ? <span className="text-foreground">Lexicon</span>
+                              : <span className="italic text-muted-foreground">Generated</span>}
                           </td>
                         </tr>
                       ))
@@ -555,7 +555,7 @@ export function TextGeneratorTab({
 
             {/* Warnings */}
             {result.warnings.length > 0 && (
-              <div className="p-3 bg-amber-100 dark:bg-amber-900 rounded text-sm">
+              <div className="p-3 bg-[#FFF3D6] text-[#8A5A00] dark:bg-[#3A2E1A] dark:text-[#F5CF9C] rounded text-sm">
                 <strong>Notes:</strong>
                 <ul className="list-disc ml-4 mt-1">
                   {result.warnings.slice(0, 10).map((w, i) => (

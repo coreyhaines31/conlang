@@ -184,7 +184,7 @@ export function SamplePhrasesTab({
             </Button>
           </div>
           {renderMode === 'grammatical' && !hasMorphology && (
-            <p className="text-sm text-amber-600 mt-2">
+            <p className="text-sm text-muted-foreground mt-2">
               Add affixes in the Grammar tab to enable grammatical rendering.
             </p>
           )}
@@ -279,7 +279,7 @@ export function SamplePhrasesTab({
                         /{rp.words.map((w, j) => (
                           <span 
                             key={j} 
-                            className={w.isGenerated ? 'italic text-amber-600 dark:text-amber-400' : ''}
+                            className={w.isGenerated ? 'italic text-muted-foreground' : ''}
                             title={w.isGenerated ? `Generated placeholder for "${w.gloss}"` : w.gloss}
                           >
                             {w.phonemic || '?'}
@@ -293,7 +293,7 @@ export function SamplePhrasesTab({
                         {rp.words.map((w, j) => (
                           <span 
                             key={j} 
-                            className={w.isGenerated ? 'italic text-amber-600 dark:text-amber-400' : ''}
+                            className={w.isGenerated ? 'italic text-muted-foreground' : ''}
                             title={w.isGenerated ? `Generated placeholder for "${w.gloss}"` : w.gloss}
                           >
                             {w.orthographic || '?'}
@@ -331,7 +331,7 @@ export function SamplePhrasesTab({
                   {showAffixes && (
                     <div className="text-xs text-muted-foreground mb-2 flex flex-wrap gap-2">
                       {tp.words.map((w, j) => (
-                        <span key={j} className="bg-secondary px-2 py-1 rounded">
+                        <span key={j} className="bg-muted px-2 py-1 rounded">
                           <span className="font-medium">{w.original}</span>
                           {w.affixesApplied.length > 0 && (
                             <span className="ml-1 text-primary">
@@ -353,7 +353,7 @@ export function SamplePhrasesTab({
                           return (
                             <span 
                               key={j} 
-                              className={isGenerated ? 'italic text-amber-600 dark:text-amber-400' : ''}
+                              className={isGenerated ? 'italic text-muted-foreground' : ''}
                             >
                               {word?.transformed || w}
                               {j < tp.reordered.length - 1 ? ' ' : ''}
@@ -370,7 +370,7 @@ export function SamplePhrasesTab({
                           return (
                             <span 
                               key={j} 
-                              className={isGenerated ? 'italic text-amber-600 dark:text-amber-400' : ''}
+                              className={isGenerated ? 'italic text-muted-foreground' : ''}
                             >
                               {w}
                               {j < tp.reordered.length - 1 ? ' ' : ''}

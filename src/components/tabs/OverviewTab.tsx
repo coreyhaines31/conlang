@@ -223,7 +223,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                       key={i}
                       className={`flex items-center gap-3 px-3 py-2 hover:bg-secondary/50 cursor-pointer ${
                         word.selected ? 'bg-secondary' : ''
-                      } ${word.favorite ? 'bg-amber-50 dark:bg-amber-950/20' : ''}`}
+                      }`}
                       onClick={() => toggleWordSelection(i)}
                     >
                       <Checkbox
@@ -237,14 +237,14 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                         </div>
                         <div>
                           <span className="text-xs text-muted-foreground block">Written</span>
-                          <span className="font-mono">{word.orthographic}</span>
+                          <span className="font-semibold">{word.orthographic}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={(e) => toggleWordFavorite(i, e)}
                           className={`p-1 rounded hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                            word.favorite ? 'text-amber-500' : 'text-muted-foreground'
+                            word.favorite ? 'text-primary' : 'text-muted-foreground'
                           }`}
                           aria-label={word.favorite ? 'Remove from favorites' : 'Add to favorites'}
                           aria-pressed={word.favorite}
@@ -254,7 +254,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
                         <button
                           onClick={(e) => toggleWordLock(i, e)}
                           className={`p-1 rounded hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                            word.locked ? 'text-blue-500' : 'text-muted-foreground'
+                            word.locked ? 'text-primary' : 'text-muted-foreground'
                           }`}
                           aria-label={word.locked ? 'Unlock word' : 'Lock word (keep on regenerate)'}
                           aria-pressed={word.locked}
