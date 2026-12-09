@@ -362,7 +362,8 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
 
   // Onboarding: the first thing a new visitor sees at conlang.app, so it shows the product working.
   return (
-    <div className="mx-auto max-w-3xl space-y-12 pb-4">
+    <div className="mx-auto max-w-3xl space-y-12 pb-4 xl:grid xl:max-w-none xl:grid-cols-2 xl:gap-x-16 xl:gap-y-10 xl:space-y-0">
+      <div className="space-y-12 xl:space-y-10">
       <header className="space-y-3 pt-4">
         <h1 className="max-w-[22ch] text-3xl font-semibold sm:text-4xl tracking-tight text-balance">
           Every language starts with a handful of sounds.
@@ -393,8 +394,10 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
           Real output from the Elvish preset at seed 7. The letters are drawn from the logo&apos;s four arcs.
         </figcaption>
       </figure>
+      </div>
 
-      <section className="space-y-3 border-t pt-8">
+      <div className="space-y-12 xl:space-y-10 xl:pt-6">
+      <section className="space-y-3 border-t pt-8 xl:border-t-0 xl:pt-0">
         <h2 id="onboarding-name" className="text-xl font-semibold tracking-tight">
           <span aria-hidden="true" className="mr-3 font-mono text-base font-normal text-muted-foreground">1</span>Name your language
         </h2>
@@ -436,7 +439,7 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
         {selectedApproach === 'quick' && (
           <div className="space-y-2 pt-2">
             <Label>Sound style</Label>
-            <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-2">
               {PHONOLOGY_PRESETS.map(preset => (
                 <button
                   key={preset.id}
@@ -465,8 +468,9 @@ export function OverviewTab({ language, onUpdate, onAddToLexicon, onNavigate }: 
           </div>
         )}
       </section>
+      </div>
 
-      <div className="space-y-6 pt-4">
+      <div className="space-y-6 pt-4 xl:col-span-2">
         <ArcDivider />
         <AboutLine />
       </div>

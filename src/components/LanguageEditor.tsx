@@ -495,6 +495,12 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
     setActiveTab('overview')
   }
 
+  // Onboarding gets a wider, two-column layout on large screens; the other views stay at reading width.
+  const currentDef = (currentLanguage?.definition || {}) as LanguageDefinition
+  const isOnboarding =
+    activeTab === 'overview' &&
+    !((currentDef.phonology?.consonants?.length ?? 0) > 0 || (currentDef.phonology?.vowels?.length ?? 0) > 0)
+
   return (
     <div className="flex h-screen bg-background overflow-hidden">
       {/* Mobile Header */}
@@ -751,13 +757,9 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
       {/* Main Editor */}
       <div className="flex-1 overflow-y-auto p-4 md:p-6 pt-16 md:pt-6">
         {currentLanguage ? (
-          <div className="space-y-4 max-w-5xl">
+          <div className={cn('mx-auto w-full space-y-4', isOnboarding ? 'max-w-6xl' : 'max-w-5xl')}>
             {/* Only show header name when not in onboarding mode */}
             {(() => {
-              const def = (currentLanguage.definition || {}) as LanguageDefinition
-              const hasPhonology = (def.phonology?.consonants?.length ?? 0) > 0 || (def.phonology?.vowels?.length ?? 0) > 0
-              const isOnboarding = activeTab === 'overview' && !hasPhonology
-              
               if (isOnboarding) return null
               
               return (
