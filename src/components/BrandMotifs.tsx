@@ -165,6 +165,10 @@ export const GrammarIcon = ({ className }: { className?: string }) => (
 export const StartIcon = ({ className }: { className?: string }) => (
   <ArcIcon className={className} d={['M4 9A8 8 0 0 0 20 9', 'M12 13V21']} />
 )
+// Tools: two slider rails, each with an arc for its knob.
+export const ToolsIcon = ({ className }: { className?: string }) => (
+  <ArcIcon className={className} d={['M4 6H20', 'M4 18H20', 'M5 6A3.5 3.5 0 0 0 12 6', 'M12 18A3.5 3.5 0 0 1 19 18']} />
+)
 
 // ---- The first-impression sample: real generator output, Elvish preset, seed 7 ----
 const ELVISH = PHONOLOGY_PRESETS.find(p => p.id === 'elvish')!
