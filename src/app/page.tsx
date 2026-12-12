@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import Script from 'next/script'
 import { LanguageEditor } from '@/components/LanguageEditor'
+import { HomeContent } from '@/components/seo/HomeContent'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { languages } from '@/lib/db/schema'
@@ -63,6 +64,7 @@ export default async function Home() {
   return (
     <>
       <LanguageEditor initialLanguages={userLanguages} user={user} />
+      <HomeContent />
       {/* UserProof records clicks and page text: anonymous visitors only, never a signed-in user's languages. */}
       {!user && (
         <Script
