@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AboutLine, ArcDivider, Phonemic, Wordmark } from '@/components/BrandMotifs'
+import { AboutLine, ArcDivider, Wordmark } from '@/components/BrandMotifs'
 
 const title = 'About Conlang: the free conlang maker by Corey Haines'
 const description =
-  'Why Corey Haines made Conlang, the free conlang maker for constructed languages, what the name means, and his other apps and hobby projects.'
+  'Why Corey Haines made Conlang, the free conlang maker for constructed languages, and his other apps and hobby projects.'
 
 export const metadata: Metadata = {
   title,
@@ -38,15 +38,6 @@ export default function AboutPage() {
             language.
           </p>
         </header>
-
-        <section className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight">The name</h2>
-          <p>
-            <span className="font-semibold">conlang</span> <Phonemic>ˈkɒn.læŋ</Phonemic> <i>n.</i> a language made on
-            purpose. It&apos;s short for constructed language: Esperanto, Klingon, and Tolkien&apos;s Sindarin are all
-            conlangs.
-          </p>
-        </section>
 
         <section className="space-y-3">
           <h2 className="text-xl font-semibold tracking-tight">Why I made it</h2>
