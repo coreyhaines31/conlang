@@ -65,19 +65,21 @@ export default function AboutPage() {
           <h2 className="text-xl font-semibold tracking-tight">Who makes it</h2>
           <p>
             I&apos;m Corey Haines. I run Conversion Factory, a marketing agency for B2B SaaS companies, and I write Swipe
-            Files, a newsletter where I break down real-world marketing strategies. I build software products on the side
-            because I can&apos;t help myself.
-          </p>
-          <p>
-            You can read more about me at{' '}
+            Files, a newsletter where I break down real-world marketing strategies. I also build software on the side
+            because I can&apos;t help myself, and some projects, like Conlang, are just for fun. You can read more about
+            me at{' '}
             <a href="https://corey.co/" className={linkClass}>
               corey.co
-            </a>{' '}
-            and see everything I&apos;ve made at{' '}
+            </a>
+            , along with{' '}
             <a href="https://corey.co/projects" className={linkClass}>
-              corey.co/projects
+              everything I&apos;ve built
             </a>
             .
+          </p>
+          <p>
+            I follow my curiosity until it turns into a blog post or a business. Sometimes it turns into a project like
+            this one.
           </p>
         </section>
 
