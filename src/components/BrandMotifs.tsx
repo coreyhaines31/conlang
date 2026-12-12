@@ -179,6 +179,13 @@ export const SAMPLE_CONSONANTS = ELVISH.phonology.consonants.join(' ')
 export const SAMPLE_VOWELS = ELVISH.phonology.vowels.slice(0, 5).join(' ')
 
 // Understated about line, set like a dictionary entry.
+const FAMILY_LINKS = [
+  { href: 'https://benchtobot.com/', label: 'Bench to Bot' },
+  { href: 'https://pokerbankrolltracker.com/', label: 'River' },
+  { href: 'https://listadoapp.com/', label: 'Listado' },
+  { href: 'https://citycontacts.app/', label: 'City Contacts' },
+]
+
 export function AboutLine({ className }: { className?: string }) {
   return (
     <footer className={cn('flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground', className)}>
@@ -196,6 +203,33 @@ export function AboutLine({ className }: { className?: string }) {
           className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
         >
           Corey
+        </a>
+      </span>
+      {/* Corey's other apps & hobby projects + hub links. Plain followed links, same tab. */}
+      <nav aria-label="More apps & hobby projects" className="flex basis-full flex-wrap gap-x-3 gap-y-1">
+        <span className="font-semibold text-foreground">More apps &amp; hobby projects</span>
+        {FAMILY_LINKS.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className="underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <span className="flex basis-full flex-wrap gap-x-3 gap-y-1">
+        <a href="/about" className="underline decoration-border underline-offset-4 transition-colors hover:decoration-primary">
+          About
+        </a>
+        <a href="https://corey.co/" className="underline decoration-border underline-offset-4 transition-colors hover:decoration-primary">
+          Built by Corey Haines
+        </a>
+        <a
+          href="https://corey.co/projects#apps-hobby-projects"
+          className="underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
+        >
+          More of my projects
         </a>
       </span>
     </footer>
