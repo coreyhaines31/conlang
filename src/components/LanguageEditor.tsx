@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Language, LexiconEntry } from '@/lib/db/schema'
 import { AuthModal } from './auth/AuthModal'
@@ -38,6 +38,7 @@ import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import { Globe, Lock, Copy, Trash2, Menu, X, User as UserIcon, LogOut, Plus } from 'lucide-react'
 import { generateWords, LanguageDefinition } from '@/lib/generator'
+import { starterFromSearch } from '@/lib/starter-sounds'
 import { OverviewTab } from './tabs/OverviewTab'
 import { PhonologyTab } from './tabs/PhonologyTab'
 import { PhonotacticsTab } from './tabs/PhonotacticsTab'
@@ -107,6 +108,7 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
   const [draftToDelete, setDraftToDelete] = useState<Draft | null>(null)
   // False until drafts are read on mount, so "no language" shows as loading, not as empty.
   const [ready, setReady] = useState(false)
+  const starterRef = useRef<ReturnType<typeof starterFromSearch> | undefined>(undefined)
   // Load drafts from localStorage on mount
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
@@ -140,6 +142,22 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
       }
     }
     
+    // A link from a generator page (?preset= or ?names=) opens its sounds as a new, unnamed draft.
+    // Existing drafts are untouched; it joins them only once the visitor names it.
+    // Read once: Strict Mode runs this effect twice in development, after the query is already gone.
+    if (starterRef.current === undefined) starterRef.current = starterFromSearch(window.location.search)
+    const starter = starterRef.current
+    if (starter) {
+      const draft = newDraft()
+      setCurrentLanguage({
+        ...draft,
+        seed: starter.seed ?? draft.seed,
+        definition: { ...(EMPTY_LANGUAGE.definition as LanguageDefinition), ...starter.definition },
+      })
+      window.history.replaceState(null, '', window.location.pathname)
+      return
+    }
+
     // If user has saved languages, select the first one
     if (initialLanguages.length > 0) {
       setCurrentLanguage(initialLanguages[0])
