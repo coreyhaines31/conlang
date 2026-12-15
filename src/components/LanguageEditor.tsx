@@ -18,6 +18,7 @@ import {
 } from '@/app/actions'
 import { parseImportedLexicon, type ImportedLexiconEntry } from '@/lib/lexicon-import'
 import { Button } from '@/components/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -36,7 +37,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { EditorNavigation } from './EditorNavigation'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
-import { Globe, Lock, Copy, Trash2, Menu, X, User as UserIcon, LogOut, Plus } from 'lucide-react'
+import { Globe, Lock, Copy, Trash2, Menu, X, User as UserIcon, LogOut, Plus, ChevronUp } from 'lucide-react'
 import { generateWords, LanguageDefinition } from '@/lib/generator'
 import { OverviewTab } from './tabs/OverviewTab'
 import { PhonologyTab } from './tabs/PhonologyTab'
@@ -722,24 +723,26 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
           <SupportWidget isLoggedIn={!!user} />
 
           {user ? (
-            <div className="flex items-center gap-2 p-2 rounded-lg bg-background">
-              <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                <UserIcon className="h-4 w-4 text-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-sm font-medium truncate">{user.email?.split('@')[0]}</div>
-                <div className="text-xs text-muted-foreground truncate">{user.email}</div>
-              </div>
-              <Button
-                onClick={handleLogout}
-                variant="ghost"
-                size="icon"
-                className="shrink-0 h-8 w-8"
-                aria-label="Sign out"
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label={user.email ? `Profile: ${user.email}` : 'Profile'}
+                className="flex w-full items-center gap-2 rounded-lg bg-background p-2 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <LogOut className="h-4 w-4" />
-              </Button>
-            </div>
+                <span className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                  <UserIcon className="h-4 w-4 text-primary" />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-sm font-medium truncate">{user.email?.split('@')[0] || 'Profile'}</span>
+                  <span className="block text-xs text-muted-foreground truncate">{user.email}</span>
+                </span>
+                <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent side="top" align="start" className="w-[var(--radix-dropdown-menu-trigger-width)]">
+                <DropdownMenuItem onSelect={handleLogout} className="py-2.5">
+                  <LogOut /> Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <Button 
               onClick={() => setShowAuthModal(true)} 
