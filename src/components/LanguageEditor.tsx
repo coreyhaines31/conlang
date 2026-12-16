@@ -6,7 +6,7 @@ import { Language, LexiconEntry } from '@/lib/db/schema'
 import { AuthModal } from './auth/AuthModal'
 import { authClient } from '@/lib/auth-client'
 
-type AuthUser = { id: string; email?: string | null }
+type AuthUser = { id: string; email: string; name: string }
 import {
   saveLanguage,
   updateLanguage,
@@ -18,6 +18,7 @@ import {
 } from '@/app/actions'
 import { parseImportedLexicon, type ImportedLexiconEntry } from '@/lib/lexicon-import'
 import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import {
   AlertDialog,
@@ -294,6 +295,10 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
     }
     setSaving(false)
   }
+
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [displayName, setDisplayName] = useState(user?.name ?? '')
+  const [savingProfile, setSavingProfile] = useState(false)
 
   const handleLogout = async () => {
     await authClient.signOut()
@@ -725,19 +730,22 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger
-                aria-label={user.email ? `Profile: ${user.email}` : 'Profile'}
                 className="flex w-full items-center gap-2 rounded-lg bg-background p-2 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                   <UserIcon className="h-4 w-4 text-primary" />
                 </span>
-                <span className="flex-1 min-w-0">
-                  <span className="block text-sm font-medium truncate">{user.email?.split('@')[0] || 'Profile'}</span>
-                  <span className="block text-xs text-muted-foreground truncate">{user.email}</span>
-                </span>
+                <span className="flex-1 truncate text-sm font-medium">{user.email}</span>
                 <ChevronUp className="h-4 w-4 shrink-0 text-muted-foreground" />
               </DropdownMenuTrigger>
               <DropdownMenuContent side="top" align="start" className="w-[var(--radix-dropdown-menu-trigger-width)]">
+                <div className="border-b px-2 py-2 text-sm [overflow-wrap:anywhere]">
+                  {displayName && <p className="font-medium">{displayName}</p>}
+                  <p className="text-muted-foreground">{user.email}</p>
+                </div>
+                <DropdownMenuItem onSelect={() => setProfileOpen(true)} className="py-2.5">
+                  <UserIcon /> Profile settings
+                </DropdownMenuItem>
                 <DropdownMenuItem onSelect={handleLogout} className="py-2.5">
                   <LogOut /> Sign out
                 </DropdownMenuItem>
@@ -977,6 +985,36 @@ export function LanguageEditor({ initialLanguages, user }: LanguageEditorProps) 
         isOpen={showAuthModal}
         onClose={() => setShowAuthModal(false)}
       />
+
+      <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Profile settings</DialogTitle>
+            <DialogDescription className="[overflow-wrap:anywhere]">{user?.email}</DialogDescription>
+          </DialogHeader>
+          <form className="space-y-3" onSubmit={async (event) => {
+            event.preventDefault()
+            const name = String(new FormData(event.currentTarget).get('name')).trim()
+            if (!name) return toast.error('Enter a display name')
+            setSavingProfile(true)
+            try {
+              const { error } = await authClient.updateUser({ name })
+              if (error) return toast.error(error.message || 'Could not save your name')
+              setDisplayName(name)
+              setProfileOpen(false)
+              toast.success('Display name saved')
+            } catch {
+              toast.error('Could not save your name')
+            } finally {
+              setSavingProfile(false)
+            }
+          }}>
+            <Label htmlFor="display-name">Display name</Label>
+            <Input id="display-name" name="name" autoComplete="name" required maxLength={100} defaultValue={displayName} disabled={savingProfile} />
+            <Button type="submit" disabled={savingProfile}>{savingProfile ? 'Saving…' : 'Save changes'}</Button>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       <AlertDialog open={!!draftToDelete} onOpenChange={(open) => !open && setDraftToDelete(null)}>
         <AlertDialogContent>
