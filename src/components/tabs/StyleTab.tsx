@@ -44,6 +44,9 @@ const DEFAULT_RULES: PhonologicalRule[] = [
   },
 ]
 
+const parseList = (text: string) => text.split(',').map(s => s.trim()).filter(Boolean)
+const joinList = (list?: string[]) => (list || []).join(', ')
+
 export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
   const [previewWords, setPreviewWords] = useState<string[]>([])
   const [newRuleFind, setNewRuleFind] = useState('')
@@ -53,6 +56,14 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
   const style = definition.generationStyle || {}
   const rules = definition.phonologicalRules || []
   const phonology = definition.phonology || { consonants: [], vowels: [] }
+
+  // Keep the raw comma-separated text while typing; resync only when the list changes elsewhere (e.g. preset load)
+  const beginnings = joinList(style.commonBeginnings)
+  const endings = joinList(style.commonEndings)
+  const [beginningsText, setBeginningsText] = useState(beginnings)
+  const [endingsText, setEndingsText] = useState(endings)
+  if (joinList(parseList(beginningsText)) !== beginnings) setBeginningsText(beginnings)
+  if (joinList(parseList(endingsText)) !== endings) setEndingsText(endings)
 
   const updateStyle = (updates: Partial<GenerationStyle>) => {
     onUpdate({
@@ -277,20 +288,22 @@ export function StyleTab({ definition, onUpdate, seed }: StyleTabProps) {
             <Label className="text-sm">Common Beginnings</Label>
             <Input
               placeholder="e.g., st, kr, br"
-              value={(style.commonBeginnings || []).join(', ')}
-              onChange={(e) => updateStyle({
-                commonBeginnings: e.target.value.split(',').map(s => s.trim()).filter(Boolean)
-              })}
+              value={beginningsText}
+              onChange={(e) => {
+                setBeginningsText(e.target.value)
+                updateStyle({ commonBeginnings: parseList(e.target.value) })
+              }}
             />
           </div>
           <div>
             <Label className="text-sm">Common Endings</Label>
             <Input
               placeholder="e.g., en, ar, ion"
-              value={(style.commonEndings || []).join(', ')}
-              onChange={(e) => updateStyle({
-                commonEndings: e.target.value.split(',').map(s => s.trim()).filter(Boolean)
-              })}
+              value={endingsText}
+              onChange={(e) => {
+                setEndingsText(e.target.value)
+                updateStyle({ commonEndings: parseList(e.target.value) })
+              }}
             />
           </div>
         </CardContent>
