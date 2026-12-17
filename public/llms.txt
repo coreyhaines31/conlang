@@ -1,0 +1,38 @@
+# Conlang
+
+> Conlang (https://conlang.app) is a free, browser-based conlang maker and language generator. You pick a language's sounds (consonants, vowels and weighted syllable shapes) and it generates words, names and sample phrases that follow them. Generation is seeded, so the same sounds and seed always give the same words. No account is needed; drafts are saved in the browser. A free account adds a lexicon, version history and public sharing.
+
+What the editor does:
+
+- Sound system: consonants, vowels, syllable templates such as CV and CVC with weights, forbidden sequences, spelling rules and sound changes. Eight starting sound styles: Balanced, Airy, Harsh, Alien, Elvish, Orcish, Japanese-like and Arabic-like.
+- Vocabulary: word generator, lexicon, person, place and faction names, and sample phrase packs (everyday, fantasy dialogue, sci-fi).
+- Writing: a script editor for drawing a glyph per sound, with optional AI cleanup of sketches.
+- Grammar: prefixes, suffixes, infixes and circumfixes, word order, and a text generator for glossed sentences.
+- Sharing: export and import as JSON, and public share pages for saved languages.
+
+Conlang does not translate into existing fictional languages.
+
+## Main pages
+
+- [Conlang editor](https://conlang.app/): the editor, with an overview and FAQ below it
+- [Language generator](https://conlang.app/language-generator): what a generated language contains, with a full sample
+- [Random language generator](https://conlang.app/random-language-generator): a random sound style and seed on every roll
+- [Fantasy language generator](https://conlang.app/fantasy-language-generator): five fantasy sound styles compared side by side
+
+## Name generators
+
+- [All name generators](https://conlang.app/names)
+- [Elf names](https://conlang.app/names/elf)
+- [High elf names](https://conlang.app/names/high-elf)
+- [Wood elf names](https://conlang.app/names/wood-elf)
+- [Dark elf names](https://conlang.app/names/dark-elf)
+- [Dwarf names](https://conlang.app/names/dwarf)
+- [Orc names](https://conlang.app/names/orc)
+- [Dragon names](https://conlang.app/names/dragon)
+- [Alien names](https://conlang.app/names/alien)
+- [Kingdom names](https://conlang.app/names/kingdom)
+- [Fantasy town names](https://conlang.app/names/fantasy-town)
+
+## Optional
+
+- [How to make your own language](https://corey.co/blog/how-to-make-your-own-language): a guide by Corey Haines, who makes Conlang

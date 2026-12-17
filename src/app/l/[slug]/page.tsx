@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { cache } from 'react'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { eq, and, asc } from 'drizzle-orm'
@@ -20,15 +22,45 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
-export default async function PublicLanguagePage({ params }: PageProps) {
-  const { slug } = await params
-
+// One query per request, shared by generateMetadata and the page.
+const getPublicLanguage = cache(async (slug: string) => {
   const [language] = await db
     .select()
     .from(languages)
     .where(and(eq(languages.slug, slug), eq(languages.isPublic, true)))
     .limit(1)
+  return language
+})
 
+// Shared languages are noindex for now: most are early drafts. follow keeps links to the editor crawlable.
+// The languages table has no description column, so the description is built from the language's sounds.
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const language = await getPublicLanguage(slug)
+  if (!language) return { robots: { index: false, follow: true } }
+  const definition = language.definition as SharedDefinition
+  const consonants = definition.phonology?.consonants?.length ?? 0
+  const vowels = definition.phonology?.vowels?.length ?? 0
+  const title = `${language.name}: a constructed language made with Conlang`
+  const description =
+    consonants + vowels > 0
+      ? `${language.name} is a constructed language with ${consonants} consonants and ${vowels} vowels. See its sounds, sample words and lexicon, and build on it in Conlang.`
+      : `${language.name} is a constructed language made with Conlang, the free conlang maker.`
+  const path = `/l/${slug}`
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    robots: { index: false, follow: true },
+    openGraph: { title, description, url: `https://conlang.app${path}`, siteName: 'Conlang', type: 'website' },
+    twitter: { card: 'summary_large_image', title, description },
+  }
+}
+
+export default async function PublicLanguagePage({ params }: PageProps) {
+  const { slug } = await params
+
+  const language = await getPublicLanguage(slug)
   if (!language) notFound()
   const definition = language.definition as SharedDefinition
 
