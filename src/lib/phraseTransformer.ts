@@ -2,7 +2,7 @@
  * Phrase Transformer - Applies morphology and syntax rules to phrase rendering
  */
 
-import { LanguageDefinition } from './generator'
+import { LanguageDefinition, applyOrthography } from './generator'
 import { 
   MorphologyConfig, 
   Affix, 
@@ -27,7 +27,8 @@ export interface TransformedWord {
 export interface TransformedPhrase {
   original: GrammaticalPhrase
   words: TransformedWord[]
-  reordered: string[]       // Final word order after syntax rules
+  reordered: string[]       // Final word order after syntax rules (orthographic)
+  reorderedWords: TransformedWord[] // Same order as `reordered`, with full word data
   finalPhonemic: string     // Complete phonemic output
   finalOrthographic: string // Complete orthographic output
 }
@@ -86,26 +87,6 @@ function roleToPartOfSpeech(role: string): string | undefined {
     default:
       return undefined
   }
-}
-
-/**
- * Apply orthography mapping to a word
- */
-function applyOrthography(
-  phonemic: string,
-  orthography: Record<string, string> = {}
-): string {
-  let result = phonemic
-  
-  // Sort by length (longest first) to handle digraphs
-  const sortedMappings = Object.entries(orthography)
-    .sort(([a], [b]) => b.length - a.length)
-  
-  for (const [phoneme, grapheme] of sortedMappings) {
-    result = result.split(phoneme).join(grapheme)
-  }
-  
-  return result
 }
 
 /**
@@ -225,7 +206,7 @@ export function transformPhrase(
   const morphology = definition.morphology
   const affixes = morphology?.affixes || []
   const syntax = morphology?.syntax || DEFAULT_SYNTAX
-  const orthography = definition.orthography || {}
+  const orthography = definition.orthography
   
   // Create a lookup map for the lexicon
   const lexiconMap = new Map(
@@ -237,10 +218,13 @@ export function transformPhrase(
     // Look up base form in lexicon
     const lexEntry = lexiconMap.get(wordDef.gloss.toLowerCase())
     let baseForm: string
+    let orthographicBase: string | null = null
     let isFromLexicon: boolean
     
-    if (lexEntry && lexEntry.phonemicForm) {
-      baseForm = lexEntry.phonemicForm
+    if (lexEntry && (lexEntry.phonemicForm || lexEntry.orthographicForm)) {
+      // An entry with only a spelling still counts; use it as the phonemic stand-in
+      baseForm = lexEntry.phonemicForm || lexEntry.orthographicForm!
+      orthographicBase = lexEntry.orthographicForm || null
       isFromLexicon = true
     } else {
       // Generate a placeholder word
@@ -264,15 +248,22 @@ export function transformPhrase(
     
     // Apply affixes
     let transformed = baseForm
+    let orthographic = orthographicBase
     const appliedAffixNames: string[] = []
     
     for (const affix of matchingAffixes) {
       transformed = applyAffix(transformed, affix)
+      // Keep the lexicon spelling and attach the affix's spelled form to it
+      if (orthographic !== null) {
+        orthographic = applyAffix(orthographic, { ...affix, form: applyOrthography(affix.form, orthography) })
+      }
       appliedAffixNames.push(`${affix.type}:${affix.form}`)
     }
     
-    // Apply orthography
-    const orthographic = applyOrthography(transformed, orthography)
+    // Without a lexicon spelling, derive it from the phonemic form
+    if (orthographic === null) {
+      orthographic = applyOrthography(transformed, orthography)
+    }
     
     return {
       original: wordDef.gloss,
@@ -296,6 +287,7 @@ export function transformPhrase(
     original: phrase,
     words: transformedWords,
     reordered: reorderedWords.map(w => w.orthographic),
+    reorderedWords,
     finalPhonemic,
     finalOrthographic,
   }
@@ -310,7 +302,7 @@ export function transformSimplePhrase(
   lexicon: LexiconEntry[],
   generateWord: (gloss: string) => { phonemic: string; orthographic: string }
 ): { phonemic: string; orthographic: string; missing: string[] } {
-  const orthography = definition.orthography || {}
+  const orthography = definition.orthography
   const lexiconMap = new Map(
     lexicon.map(entry => [entry.gloss.toLowerCase(), entry])
   )

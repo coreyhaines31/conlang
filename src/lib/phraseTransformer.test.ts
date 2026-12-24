@@ -257,17 +257,114 @@ describe('transformPhrase', () => {
     expect(result.reordered[0]).toBe('kata')
     expect(result.reordered[1]).toBe('gen-big')
   })
+
+  describe('orthographic forms', () => {
+    // Mapping ʃ→sh and k→c, so a spelling that was re-mapped, or derived from
+    // the phonemic form, differs from the lexicon spelling.
+    const orthoDefinition: LanguageDefinition = {
+      ...basicDefinition,
+      orthography: { mappings: { 'ʃ': 'sh', k: 'c' } },
+      morphology: {
+        ...basicDefinition.morphology!,
+        affixes: [
+          { id: 'plural', type: 'suffix', form: '-ʃu', category: 'number', value: 'plural', appliesTo: ['noun'], priority: 10 },
+          { id: 'past', type: 'prefix', form: 'ka-', category: 'tense', value: 'past', appliesTo: ['verb'], priority: 20 },
+        ],
+      },
+    }
+
+    const entry = (id: string, gloss: string, phonemicForm: string, orthographicForm: string | null): LexiconEntry => ({
+      id,
+      languageId: 'test',
+      gloss,
+      phonemicForm,
+      orthographicForm,
+      partOfSpeech: null,
+      tags: [],
+      notes: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    })
+
+    const orthoLexicon: LexiconEntry[] = [
+      entry('1', 'fish', 'ʃika', 'xika'),
+      entry('2', 'swim', 'ʃomo', 'zhomo'),
+      entry('3', 'stone', 'kaʃ', ''),
+      entry('4', 'tree', '', 'arbo'),
+    ]
+
+    const phraseOf = (...structure: GrammaticalPhrase['structure']): GrammaticalPhrase => ({
+      id: 'test',
+      english: 'test',
+      category: 'test',
+      structure,
+    })
+
+    it('uses the lexicon orthographic form verbatim when no affixes apply', () => {
+      const result = transformPhrase(phraseOf({ gloss: 'fish', role: 'S' }), orthoDefinition, orthoLexicon, mockGenerateWord)
+
+      expect(result.words[0].transformed).toBe('ʃika')
+      expect(result.words[0].orthographic).toBe('xika')
+      expect(result.finalPhonemic).toBe('ʃika')
+      expect(result.finalOrthographic).toBe('xika')
+    })
+
+    it('attaches the spelled affix to the lexicon orthographic form', () => {
+      const result = transformPhrase(
+        phraseOf({ gloss: 'fish', role: 'S', number: 'plural' }, { gloss: 'swim', role: 'V', tense: 'past' }),
+        orthoDefinition,
+        orthoLexicon,
+        mockGenerateWord
+      )
+
+      expect(result.words[0].transformed).toBe('ʃikaʃu')
+      expect(result.words[0].orthographic).toBe('xikashu')
+      expect(result.words[1].transformed).toBe('kaʃomo')
+      expect(result.words[1].orthographic).toBe('cazhomo')
+      expect(result.finalOrthographic).toBe('xikashu cazhomo')
+    })
+
+    it('derives the spelling from the affixed phonemic form when orthographicForm is empty', () => {
+      const result = transformPhrase(
+        phraseOf({ gloss: 'stone', role: 'S' }, { gloss: 'stone', role: 'O', number: 'plural' }),
+        orthoDefinition,
+        orthoLexicon,
+        mockGenerateWord
+      )
+
+      expect(result.words[0].orthographic).toBe('cash')
+      expect(result.words[1].transformed).toBe('kaʃʃu')
+      expect(result.words[1].orthographic).toBe('cashshu')
+    })
+
+    it('uses an entry that has only an orthographic form', () => {
+      const result = transformPhrase(phraseOf({ gloss: 'tree', role: 'S' }), orthoDefinition, orthoLexicon, mockGenerateWord)
+
+      expect(result.words[0].isFromLexicon).toBe(true)
+      expect(result.words[0].orthographic).toBe('arbo')
+    })
+
+    it('keeps each word in reorderedWords when two words share a spelling', () => {
+      const homographs = [entry('5', 'cat', 'mau', 'mo'), entry('6', 'see', 'moo', 'mo')]
+      const result = transformPhrase(
+        phraseOf({ gloss: 'cat', role: 'S' }, { gloss: 'see', role: 'V' }),
+        { ...orthoDefinition, morphology: { ...orthoDefinition.morphology!, syntax: { ...orthoDefinition.morphology!.syntax, wordOrder: 'VSO' } } },
+        homographs,
+        mockGenerateWord
+      )
+
+      expect(result.reordered).toEqual(['mo', 'mo'])
+      expect(result.reorderedWords.map(w => w.transformed)).toEqual(['moo', 'mau'])
+      expect(result.finalPhonemic).toBe('moo mau')
+    })
+  })
 })
 
 describe('transformSimplePhrase', () => {
-  // Note: transformSimplePhrase expects orthography as Record<string, string> directly
-  // not the full Orthography object with mappings property
   const basicDefinition: LanguageDefinition = {
     phonology: { consonants: ['t'], vowels: ['a'] },
     phonotactics: { syllableTemplates: [{ template: 'CV', weight: 1 }], forbiddenSequences: [] },
-    // The implementation passes definition.orthography to applyOrthography
-    // which expects { k: 'c' } format, not { mappings: { k: 'c' } }
-    orthography: { k: 'c' } as unknown as LanguageDefinition['orthography'], // Using the format expected by local applyOrthography
+    orthography: { mappings: { k: 'c' } },
   }
 
   const testLexicon: LexiconEntry[] = [

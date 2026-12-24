@@ -347,36 +347,28 @@ export function SamplePhrasesTab({
                   <div className="space-y-1">
                     {showPhonemic && (
                       <div className="font-mono">
-                        /{tp.reordered.map((w, j) => {
-                          const word = tp.words.find(tw => tw.orthographic === w)
-                          const isGenerated = word ? !word.isFromLexicon : false
-                          return (
-                            <span 
-                              key={j} 
-                              className={isGenerated ? 'italic text-muted-foreground' : ''}
-                            >
-                              {word?.transformed || w}
-                              {j < tp.reordered.length - 1 ? ' ' : ''}
-                            </span>
-                          )
-                        })}/
+                        /{tp.reorderedWords.map((word, j) => (
+                          <span
+                            key={j}
+                            className={word.isFromLexicon ? '' : 'italic text-muted-foreground'}
+                          >
+                            {word.transformed}
+                            {j < tp.reorderedWords.length - 1 ? ' ' : ''}
+                          </span>
+                        ))}/
                       </div>
                     )}
                     {showOrthographic && (
                       <div className="font-mono text-lg">
-                        {tp.reordered.map((w, j) => {
-                          const word = tp.words.find(tw => tw.orthographic === w)
-                          const isGenerated = word ? !word.isFromLexicon : false
-                          return (
-                            <span 
-                              key={j} 
-                              className={isGenerated ? 'italic text-muted-foreground' : ''}
-                            >
-                              {w}
-                              {j < tp.reordered.length - 1 ? ' ' : ''}
-                            </span>
-                          )
-                        })}
+                        {tp.reorderedWords.map((word, j) => (
+                          <span
+                            key={j}
+                            className={word.isFromLexicon ? '' : 'italic text-muted-foreground'}
+                          >
+                            {word.orthographic}
+                            {j < tp.reorderedWords.length - 1 ? ' ' : ''}
+                          </span>
+                        ))}
                       </div>
                     )}
                   </div>
