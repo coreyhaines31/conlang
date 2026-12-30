@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const RELATED_PROJECTS = [
   { href: 'https://benchtobot.com/', name: 'Bench to Bot', description: 'from first print to first robot' },
   { href: 'https://listadoapp.com/', name: 'Listado', description: 'shared restaurant and bar lists for couples' },
-  { href: 'https://pokerbankrolltracker.com/', name: 'Curve', description: 'a poker bankroll tracker for iPhone' },
+  { href: 'https://curvepoker.com/', name: 'Curve', description: 'a poker bankroll tracker for iPhone' },
 ]
 
 const linkClass = 'text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary'

@@ -181,7 +181,7 @@ export const SAMPLE_VOWELS = ELVISH.phonology.vowels.slice(0, 5).join(' ')
 // Understated about line, set like a dictionary entry.
 const FAMILY_LINKS = [
   { href: 'https://benchtobot.com/', label: 'Bench to Bot' },
-  { href: 'https://pokerbankrolltracker.com/', label: 'Curve' },
+  { href: 'https://curvepoker.com/', label: 'Curve' },
   { href: 'https://listadoapp.com/', label: 'Listado' },
   { href: 'https://citycontacts.app/', label: 'City Contacts' },
 ]
